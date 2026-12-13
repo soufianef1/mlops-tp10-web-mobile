@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>docker logs sans-cors</title>
+<style>
+body{margin:0;background:#1e1e1e;color:#d4d4d4;font:15px Consolas,monospace;padding:18px}
+h1{font:14px Consolas,monospace;color:#9cdcfe;margin:0 0 12px}
+pre{margin:0;white-space:pre-wrap}
+.hit{color:#f48771}
+</style></head>
+<body>
+<h1>PS&gt; docker logs sans-cors</h1>
+<pre><span class="hit">2026-12-11 11:51:08,693 INFO origines web autorisees (CORS) : AUCUNE</span>
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:47664 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:47674 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:47676 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+</pre>
+<h1 style="margin-top:22px">PS&gt; python verifier_cors.py</h1>
+<pre>http://localhost:8081    -&gt; 400 REFUSEE
+http://localhost:8082    -&gt; 400 REFUSEE
+http://localhost:9999    -&gt; 400 REFUSEE</pre>
+<h1 style="margin-top:22px">Console du navigateur (F12)</h1>
+<pre><span class="hit">Access to fetch at 'http://localhost:8000/v1/predict' from origin 'http://localhost:8081' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.</span></pre>
+</body></html>

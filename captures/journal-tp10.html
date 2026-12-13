@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>docker logs fraude-tp10</title>
+<style>
+body{margin:0;background:#1e1e1e;color:#d4d4d4;font:15px Consolas,monospace;padding:18px}
+h1{font:14px Consolas,monospace;color:#9cdcfe;margin:0 0 12px}
+pre{margin:0;white-space:pre-wrap}
+.hit{color:#4ec9b0}
+</style></head>
+<body>
+<h1>PS&gt; docker logs fraude-tp10</h1>
+<pre>INFO:     172.17.0.1:45822 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-11 11:52:59,797 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082', 'http://127.0.0.1:8081', 'http://127.0.0.1:8082']
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+<span class="hit">2026-12-11 11:53:07,936 INFO prediction id=857931f9 version=1.0.0 proba=0.8899 duree_ms=31.3</span>
+</pre>
+</body></html>
